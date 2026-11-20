@@ -1,0 +1,42 @@
+Version 4
+SymbolType BLOCK
+RECTANGLE Normal -64 -80 64 80
+LINE Normal -48 -32 -32 -32
+LINE Normal -40 -40 -40 -24
+LINE Normal -48 32 -32 32
+TEXT -60 -64 Left 0 G1
+TEXT -4 -64 Left 0 G8
+TEXT 26 -64 Left 0 Vs
+TEXT -12 64 Left 0 GND
+TEXT 24 64 Left 0 BYP
+TEXT 30 0 Left 0 OUT
+WINDOW 0 72 -64 Left 2
+WINDOW 3 72 64 Left 2
+SYMATTR Value LM386
+SYMATTR Prefix X
+SYMATTR SpiceModel LM386
+SYMATTR Description LM386 low-voltage audio power amplifier (behavioral model in LM386.lib)
+PIN -32 -80 NONE 8
+PINATTR PinName G1
+PINATTR SpiceOrder 1
+PIN -64 32 NONE 8
+PINATTR PinName -IN
+PINATTR SpiceOrder 2
+PIN -64 -32 NONE 8
+PINATTR PinName +IN
+PINATTR SpiceOrder 3
+PIN 0 80 NONE 8
+PINATTR PinName GND
+PINATTR SpiceOrder 4
+PIN 64 0 NONE 8
+PINATTR PinName OUT
+PINATTR SpiceOrder 5
+PIN 32 -80 NONE 8
+PINATTR PinName VS
+PINATTR SpiceOrder 6
+PIN 32 80 NONE 8
+PINATTR PinName BYP
+PINATTR SpiceOrder 7
+PIN 0 -80 NONE 8
+PINATTR PinName G8
+PINATTR SpiceOrder 8

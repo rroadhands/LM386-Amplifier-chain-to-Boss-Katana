@@ -1,0 +1,23 @@
+* LM386 behavioral macromodel (approximate) -- lm386-guitar-preamp
+* Pin order: 1=GAIN  2=-IN  3=+IN  4=GND  5=VOUT  6=VS  7=BYPASS  8=GAIN
+* Models: 50k input resistors, internal Vs/2 bias on pin 7, internal
+* gain network (gain ~20 with pins 1-8 open, ~200 with them AC-shorted),
+* ~6 MHz GBW, output swing limited to the rails, ~4 mA quiescent current.
+* It is NOT a transistor-level model: use it for gain, frequency response
+* and clipping headroom, not for distortion character or noise.
+.subckt LM386 G1 INN INP GND OUT VS BYP G8
+Rinp INP GND 50k
+Rinn INN GND 50k
+Rb1  VS  BYP 15k
+Rb2  BYP GND 15k
+Rf   OUT G1  28.5k
+Rg1  G1  G8  1.35k
+Rg2  G8  REF 150
+Eref REF GND BYP GND 1
+Berr N1  GND V=1e5*((V(INP)-V(INN))-(V(G1)-V(REF)))
+Rp   N1  N2  1k
+Cp   N2  GND 2.65u
+Bo   OI  GND V=min(max(V(BYP)+V(N2),V(GND)+0.6),V(VS)-1.2)
+Ro   OI  OUT 0.5
+Iq   VS  GND 4m
+.ends LM386
