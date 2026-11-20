@@ -1,0 +1,18 @@
+Ref,Value,In kit?,Kit Mouser #,Role in this preamp,Notes
+U1,LM386N-4 + 8-pin socket,Yes,LM386N-4/NOPB / 571-1-2199298-2,Amplifier,Notch = pin 1
+R1,10R 1/4W,Yes,CFR-25JB-52-10R,Zobel (pin 5 to GND with C2),Keeps the LM386 stable
+C2,47nF ceramic,Yes,K473K15X7RF53L2,Zobel,
+C3,10uF 25V electrolytic,Yes,ESK106M035AC3AA,Gain cap between pins 1 and 8,+ to pin 1
+C4,10uF 25V electrolytic,Yes,ESK106M035AC3AA,Pin 7 bypass,+ to pin 7
+C5,10uF 25V electrolytic,Yes,ESK106M035AC3AA,Supply reservoir at pin 6,+ to +9V
+C1,100nF ceramic,Yes,K104K15X7RF53L2,Supply decoupling at pin 6,Mount close to pin 6
+C6,220uF 25V electrolytic,Yes,RGA221M1CBK0811G,Output coupling,+ to pin 5
+D1,1N4148,Yes,512-1N4148,Reverse-polarity protection,Stripe (cathode) toward pin 6
+RV1,VOLUME A10k 16mm,Yes,P160KNP-0QC20A10K,Input volume,Works but loads pickups (treble rolls off ~1 kHz). 100k-250k A recommended swap
+RV2,GAIN B1k 16mm,Yes,P160KN0QD15B1K,Gain ~40x to ~200x,Wire as rheostat: wiper + lug 3 to pin 8
+SW1,SPST mini toggle,Yes,55TA101A1-B,Power switch,
+J1/J2,1/4in mono jacks,Yes,NYS229,IN / OUT,Use these (not the 3.5mm jacks) for guitar and Katana
+J3,2.1mm DC jack or 9V snap,Yes,PJ-011A / 12BC312-GR,Power,Boss-style supplies are centre-negative
+-,8 ohm 2W speaker,Yes,-,NOT USED,Leave disconnected for preamp use
+RV3,LEVEL A10k pot,NO - add-on,-,Output level / load,Recommended: tames the ~7 Vpp output before the Katana
+-,3.5mm jacks / screw headers,Yes (optional),16PJ138 / 284391,Not needed,Headers are handy for off-board pots/jacks
