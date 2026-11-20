@@ -1,0 +1,32 @@
+* Sweeps for the kit-based design. Run: ngspice -b sweep_tests.cir
+.include base.inc
+.control
+* gain of the LM386 stage (pin 3 -> pin 5) at 1 kHz, GAIN min vs max
+ac dec 50 10 100k
+meas ac out_min find vdb(out) at=1k
+  meas ac in_min find vdb(vw) at=1k
+alterparam gpos=1
+reset
+ac dec 50 10 100k
+meas ac out_max find vdb(out) at=1k
+  meas ac in_max find vdb(vw) at=1k
+alterparam gpos=0
+* pickup loading by the VOLUME pot: response at the LM386 input
+foreach r 10k 100k 250k
+  alterparam Rvol=$r
+  reset
+  ac dec 50 10 100k
+  meas ac lf find vdb(vw) at=100
+  let target = lf-3
+  meas ac f3db when vdb(vw)=$&target fall=1
+  meas ac peak max vdb(vw)
+end
+* clipping: max gain, 100 mV-peak pickup, no LEVEL attenuation
+alterparam Rvol=10k
+alterparam gpos=1
+alterparam lvl=1
+reset
+tran 10u 60m
+meas tran out_pp pp v(out) from=40m to=60m
+.endc
+.end
